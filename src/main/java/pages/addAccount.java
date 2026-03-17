@@ -24,7 +24,6 @@ import java.util.Random;
 
 public class addAccount extends HomeScreen{
 // CityCode_Label_1
-    public final By codeField = By.xpath("//input[@aria-labelledby='CityCode_Label_1']");
     public final By LandLineField = By.xpath("//input[@aria-label='Land Line']");
     public final By phoneField = By.name("s_1_1_18_0");
     public final By nameField = By.xpath("//input[@aria-label='First Name']");
@@ -34,7 +33,6 @@ public class addAccount extends HomeScreen{
     public final By IDTypeField = By.name("s_1_1_27_0");
     public final By IDField = By.name("s_1_1_26_0");
     // s_1_1_19_0
-    public final By BillCycleField = By.xpath("//input[@aria-labelledby='Billcycle_Label_1']");
     // Bill Cycle
 
     public final By ADDRESSField = By.xpath("//input[@aria-label='Street Line1']");
@@ -42,11 +40,16 @@ public class addAccount extends HomeScreen{
     ///
     public final By LineOwnerField = By.name("s_1_1_7_0");
     // StreetLine2_Label_1
+
     public final By ADDRESSField2 = By.xpath("//input[@aria-label='Street Line2']");
+    public final By codeField = By.xpath("//input[@aria-labelledby='CityCode_Label_1']");
+
     public final By PaymentTypeField = By.xpath("//input[@aria-labelledby='PaymentType_Label_1']");
     public final By AccessTypeField = By.xpath("//input[@aria-label='Access Type']");
     public final By NationalityField = By.xpath("//input[@aria-label='Nationality']");
     public final By CityField = By.xpath("//input[@aria-label='City']");
+    public final By BillCycleField = By.xpath("//input[@aria-labelledby='Billcycle_Label_1']");
+
 
 
     public addAccount(WebDriver driver) {
@@ -71,6 +74,13 @@ public class addAccount extends HomeScreen{
 //        int randomIndex = random.nextInt(options.size());
 //        options.get(randomIndex).click();
 //    }
+public void fillField(By locator, String value) {
+    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    field.click();         // explicitly focus the field first
+    field.clear();
+    field.sendKeys(value);
+}
     public static void selectRandomOption(WebDriver driver, By locator) {
 
         WebElement element = driver.findElement(locator);
@@ -128,12 +138,13 @@ public class addAccount extends HomeScreen{
                 String Address = formatter.formatCellValue(row.getCell(5));
 
                 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+                /*******************************************************
                 driver.findElement(nameField).clear();
                 driver.findElement(nameField).sendKeys(Name);
                 driver.findElement(LineOwnerField).clear();
                 driver.findElement(LineOwnerField).sendKeys(faker.name().fullName());
 
-                /*****************************************************/
                 driver.findElement(IDTypeField).sendKeys("National ID");
                 // National ID
                 driver.findElement(IDField).clear();
@@ -146,12 +157,9 @@ public class addAccount extends HomeScreen{
                 driver.findElement(LandLineField).sendKeys(LandLine);
                 driver.findElement(ADDRESSField).clear();
                 driver.findElement(ADDRESSField).sendKeys(Address);
-                /*******************************************************/
+
                 driver.findElement(ADDRESSField2).clear();
                 driver.findElement(ADDRESSField2).sendKeys(faker.address().fullAddress());
-
-//          // package
-
                 // bill cycle
                 wait.until(ExpectedConditions.elementToBeClickable(BillCycleField));
                 driver.findElement(BillCycleField).sendKeys("new");
@@ -174,7 +182,27 @@ public class addAccount extends HomeScreen{
 
                 wait.until(ExpectedConditions.elementToBeClickable(codeField));
                 driver.findElement(codeField).clear();
-                driver.findElement(codeField).sendKeys(Code);
+                driver.findElement(codeField).sendKeys(Code);*/
+                fillField(nameField, Name);
+                fillField(LineOwnerField, faker.name().fullName());
+                driver.findElement(IDTypeField).sendKeys("National ID");
+                fillField(IDField, NationalId);
+                fillField(LandLineField, LandLine);
+                fillField(ADDRESSField, Address);
+                fillField(ADDRESSField2, faker.address().fullAddress());
+                fillField(BillCycleField, "RANDOM");
+                fillField(PaymentTypeField, "Postpaid");
+                fillField(AccessTypeField, "Copper Access");
+              //  fillField(PACKAGE, Name);
+                fillField(NationalityField, "");
+                fillField(CityField, "CityField");
+                fillField(codeField, Code);
+
+
+
+
+
+
 
                 wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("s_1_1_45_0_Ctrl")));
                 driver.findElement(By.id("s_1_1_45_0_Ctrl")).click();
