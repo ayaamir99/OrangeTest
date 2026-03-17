@@ -1,3 +1,4 @@
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -24,8 +25,8 @@ public class ExcelExtract {
     public static WebElement element=null;
     @BeforeSuite()
     public void SetUp() {
-        System.setProperty("webdriver.chrome.driver", "G:\\Aya\\testaddaccount\\chromedriver-win64 (5)\\chromedriver-win64\\chromedriver.exe");
-        WebDriver driver = new ChromeDriver();
+        System.setProperty("webdriver.chrome.driver", "C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\chromedriver-win64 (5)\\chromedriver-win64\\chromedriver.exe");
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
@@ -42,10 +43,12 @@ public class ExcelExtract {
                 .loginUsingValidEmailAndPassword();
     }
 
-    @Test()
+    @Test(dependsOnMethods = {"LoginScenario"})
     public void AddNewAccount () throws IOException, InterruptedException {
+
         new HomeScreen(driver)
-                .OpenDSLAccount()
+
+                 .OpenDSLAccount()
                 .ADDAccount();
     }
 }

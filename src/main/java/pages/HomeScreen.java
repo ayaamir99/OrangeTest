@@ -1,12 +1,21 @@
 package pages;
 
 import io.qameta.allure.Step;
+import org.junit.Test;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class HomeScreen {
     public  WebDriver driver;
+
     public HomeScreen(WebDriver driver) {
         //super(driver);
         this.driver = driver;
@@ -21,9 +30,16 @@ public class HomeScreen {
     }
     @Step("click On Side Menu Then open add account")
     public addAccount  OpenDSLAccount() throws InterruptedException {
-        driver.navigate().to("http://192.168.1.2:8080/SWE/Account/AccountList");
 
-        driver.findElement(By.id("")).click();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.alertIsPresent());
+        try {
+            Alert alert = driver.switchTo().alert();
+            String message = alert.getText();
+            alert.accept();
+        } catch (Exception ignored) {}
+        driver. findElement(By.id("ui-id-58")).click();
+        driver.findElement(By.id("s_1_1_46_0_Ctrl")).click();
         return new addAccount(driver);
     }
 

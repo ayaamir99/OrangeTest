@@ -1,0 +1,17 @@
+<!--<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">-->
+
+<!--<suite name="Automation Suite">-->
+
+<!--    <test name="Account Tests">-->
+
+<!--        <classes>-->
+
+<!--            <class name="ExcelExtract"/>-->
+<!--            <class name="tests.AddAccountTest"/>-->
+<!--            <class name="tests.SubmitAccountTest"/>-->
+
+<!--        </classes>-->
+
+<!--    </test>-->
+
+<!--</suite>-->
