@@ -72,7 +72,8 @@ public void fillField(By locator, String value) {
     public HomeScreen ADDAccount() throws IOException, InterruptedException {
         Faker faker = new Faker();
         //C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\testData.xlsx
-        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\testData.xlsx");
+        // C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\create_temp.xlsx
+        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\create_temp.xlsx");
         Workbook workbook = new XSSFWorkbook(file);
         file.close();
         Sheet sheet = workbook.getSheetAt(0);
