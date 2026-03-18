@@ -8,6 +8,7 @@ import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.openqa.selenium.*;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -26,78 +27,52 @@ public class addAccount extends HomeScreen{
 // CityCode_Label_1
     public final By LandLineField = By.xpath("//input[@aria-label='Land Line']");
     public final By phoneField = By.name("s_1_1_18_0");
-    public final By nameField = By.xpath("//input[@aria-label='First Name']");
+    public final By nameField = By.name("s_1_1_24_0");
     // First Name
     public final By nameField2 = By.name("s_1_1_29_0");
-    // s_1_1_27_0
-    public final By IDTypeField = By.name("s_1_1_27_0");
-    public final By IDField = By.name("s_1_1_26_0");
-    // s_1_1_19_0
-    // Bill Cycle
-
+    public final By nameField3 = By.name("s_1_1_30_0");
     public final By ADDRESSField = By.xpath("//input[@aria-label='Street Line1']");
-    //public final By errorField = By.name("SWEPassword");
-    ///
+
     public final By LineOwnerField = By.name("s_1_1_7_0");
-    // StreetLine2_Label_1
 
     public final By ADDRESSField2 = By.xpath("//input[@aria-label='Street Line2']");
-    public final By codeField = By.xpath("//input[@aria-labelledby='CityCode_Label_1']");
-
-    public final By PaymentTypeField = By.xpath("//input[@aria-labelledby='PaymentType_Label_1']");
-    public final By AccessTypeField = By.xpath("//input[@aria-label='Access Type']");
-    public final By NationalityField = By.xpath("//input[@aria-label='Nationality']");
-    public final By CityField = By.xpath("//input[@aria-label='City']");
-    public final By BillCycleField = By.xpath("//input[@aria-labelledby='Billcycle_Label_1']");
-
-
+    public final By codeField = By.xpath("//input[@aria-label='City Code']");
 
     public addAccount(WebDriver driver) {
         super(driver);
         this.driver = driver;
     }
-//    public void selectRandomOptionFromInput(By inputLocator, By optionsLocator) {
-//
-//        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-//        Random random = new Random();
-//
-//        // افتح ال dropdown
-//        WebElement input = wait.until(ExpectedConditions.elementToBeClickable(inputLocator));
-//        input.click();
-//
-//        // هات كل الاختيارات
-//        List<WebElement> options = wait.until(
-//                ExpectedConditions.visibilityOfAllElementsLocatedBy(optionsLocator)
-//        );
-//
-//        // اختار اختيار عشوائي
-//        int randomIndex = random.nextInt(options.size());
-//        options.get(randomIndex).click();
-//    }
+
 public void fillField(By locator, String value) {
     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     WebElement field = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     field.click();         // explicitly focus the field first
     field.clear();
-    field.sendKeys(value);
+    wait.until(ExpectedConditions.refreshed(
+            ExpectedConditions.elementToBeClickable(locator)
+    )).sendKeys(value);
+//    field.sendKeys(value);
 }
-    public static void selectRandomOption(WebDriver driver, By locator) {
+    public void selectFromAutoComplete(By inputLocator, String value) {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        WebElement element = driver.findElement(locator);
-        Select dropdown = new Select(element);
+        WebElement input = wait.until(ExpectedConditions.elementToBeClickable(inputLocator));
+        input.click();
+        input.clear();
+        input.sendKeys(value);
 
-        List<WebElement> options = dropdown.getOptions();
+        // استني dropdown يظهر
+        By option = By.xpath("//div[contains(@class,'ui-menu-item-wrapper') and text()='" + value + "']");
 
-        Random random = new Random();
-        int index = random.nextInt(options.size());
-
-        dropdown.selectByIndex(index);
-
+        WebElement selected = wait.until(ExpectedConditions.visibilityOfElementLocated(option));
+        selected.click();
     }
+
     @Step("login Using Valid Email And Password ==> user Name: [{username}], password: [{password}]")
     public HomeScreen ADDAccount() throws IOException, InterruptedException {
         Faker faker = new Faker();
-        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\create_temp.xlsx");
+        //C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\testData.xlsx
+        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\testData.xlsx");
         Workbook workbook = new XSSFWorkbook(file);
         file.close();
         Sheet sheet = workbook.getSheetAt(0);
@@ -119,94 +94,46 @@ public void fillField(By locator, String value) {
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
 
             try {
+
                 System.out.println("Processing row: " + i);
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
-//            String Code = row.getCell(0).getStringCellValue();
-//            String LandLine = row.getCell(1).getStringCellValue();
-//            String phone = row.getCell(2).getStringCellValue();
-//            String Name = row.getCell(3).getStringCellValue();
-//            String NationalId = row.getCell(4).getStringCellValue();
-//            String Address = row.getCell(5).getStringCellValue();
+
                 DataFormatter formatter = new DataFormatter();
                 String Code = formatter.formatCellValue(row.getCell(0));
                 String LandLine = formatter.formatCellValue(row.getCell(1));
                 String phone = formatter.formatCellValue(row.getCell(2));
                 String Name = formatter.formatCellValue(row.getCell(3));
-                //String NationalId = formatter.formatCellValue(row.getCell(4));
-                String NationalId = new BigDecimal(row.getCell(4).toString()).toPlainString();
+                    String NationalId = new BigDecimal(row.getCell(4).toString()).toPlainString();
                 String Address = formatter.formatCellValue(row.getCell(5));
 
                 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-
-                /*******************************************************
-                driver.findElement(nameField).clear();
-                driver.findElement(nameField).sendKeys(Name);
-                driver.findElement(LineOwnerField).clear();
-                driver.findElement(LineOwnerField).sendKeys(faker.name().fullName());
-
-                driver.findElement(IDTypeField).sendKeys("National ID");
-                // National ID
-                driver.findElement(IDField).clear();
-                driver.findElement(IDField).sendKeys(NationalId);
-
-                driver.findElement(phoneField).clear();
-                driver.findElement(phoneField).sendKeys(phone);
-
-                driver.findElement(LandLineField).clear();
-                driver.findElement(LandLineField).sendKeys(LandLine);
-                driver.findElement(ADDRESSField).clear();
-                driver.findElement(ADDRESSField).sendKeys(Address);
-
-                driver.findElement(ADDRESSField2).clear();
-                driver.findElement(ADDRESSField2).sendKeys(faker.address().fullAddress());
-                // bill cycle
-                wait.until(ExpectedConditions.elementToBeClickable(BillCycleField));
-                driver.findElement(BillCycleField).sendKeys("new");
-
-                wait.until(ExpectedConditions.elementToBeClickable(NationalityField));
-
-                driver.findElement(NationalityField).sendKeys("Kyrgyzstan");
-                // Payment Type
-                wait.until(ExpectedConditions.elementToBeClickable(PaymentTypeField));
-                driver.findElement(PaymentTypeField).sendKeys("Postpaid");
-
-                wait.until(ExpectedConditions.elementToBeClickable(CityField));
-
-                driver.findElement(CityField).clear();
-                driver.findElement(CityField).sendKeys(faker.country().capital());
-                // access type
-                wait.until(ExpectedConditions.elementToBeClickable(AccessTypeField));
-                driver.findElement(AccessTypeField).clear();
-                driver.findElement(AccessTypeField).sendKeys("Copper Access");
-
-                wait.until(ExpectedConditions.elementToBeClickable(codeField));
-                driver.findElement(codeField).clear();
-                driver.findElement(codeField).sendKeys(Code);*/
                 fillField(nameField, Name);
-                fillField(LineOwnerField, faker.name().fullName());
-                driver.findElement(IDTypeField).sendKeys("National ID");
-                fillField(IDField, NationalId);
+                fillField(nameField2, Name);
+                fillField(nameField3, Name);
+                fillField(LineOwnerField, Name);
+                driver.findElement(By.xpath("//input[@placeholder='ID Type']")).sendKeys("National ID");
+                driver.findElement(By.cssSelector("input[placeholder='Payment Type']")).sendKeys("Postpaid");
+                driver.findElement(By.xpath("//input[@placeholder='ID Number']")).sendKeys(NationalId);
                 fillField(LandLineField, LandLine);
                 fillField(ADDRESSField, Address);
-                fillField(ADDRESSField2, faker.address().fullAddress());
-                fillField(BillCycleField, "RANDOM");
-                fillField(PaymentTypeField, "Postpaid");
-                fillField(AccessTypeField, "Copper Access");
-              //  fillField(PACKAGE, Name);
-                fillField(NationalityField, "");
-                fillField(CityField, "CityField");
-                fillField(codeField, Code);
+                fillField(ADDRESSField2,Address );
+                fillField(codeField, "0"+Code);
+                fillField(phoneField, phone);
+                driver.findElement(By.cssSelector("input[placeholder='Payment Type']")).sendKeys("Postpaid");
+                fillField(phoneField, phone);
+                selectFromAutoComplete(By.xpath("//input[@placeholder='Package']"), "Home Internet 360");
+                selectFromAutoComplete(By.xpath("//input[@placeholder='Bill Cycle']"), "08");
 
+                selectFromAutoComplete(By.xpath("//input[@placeholder='Nationality']"), "Kuwait");
 
+                selectFromAutoComplete(By.xpath("//input[@placeholder='City']"), "Alex");
+                selectFromAutoComplete(By.xpath("//input[@placeholder='Access Type']"), "MSAN Access");
 
-
-
-
-
-                wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("s_1_1_45_0_Ctrl")));
-                driver.findElement(By.id("s_1_1_45_0_Ctrl")).click();
                 Thread.sleep(2000);
+
+                //wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")));
+                driver.findElement(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")).click();
 
                 List<String> errors = new ArrayList<>();
                 try {
@@ -246,17 +173,27 @@ public void fillField(By locator, String value) {
 
                 }
 
+                // repeat Process
+//                driver.findElement(By.xpath("(//a[normalize-space()='New ADSL Account'])[1]")).click();
+//                Thread.sleep(1000);
+//                Actions actions = new Actions(driver);
+//                actions.sendKeys(Keys.PAGE_UP).perform();
+//                driver.findElement(By.xpath("//button[@id='s_1_1_46_0_Ctrl']")).click();
+//                Thread.sleep(2000);
 
             }
 
               catch (Exception e) {
                 e.printStackTrace();
-                continue;  // 🔥 مهم علشان يكمل لباقي الصفوف
+                continue;
             }
-            out.close();
-            errorWorkbook.close();
-            workbook.close();
+
+
         }
+
+        out.close();
+        errorWorkbook.close();
+        workbook.close();
         return new HomeScreen(driver);
     }
 

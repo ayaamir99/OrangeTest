@@ -30,11 +30,6 @@ public class ExcelExtract {
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
-        //driver.get("https://resellerportal.orange.eg/siebel/app/partnerportal/enu?SWECm
-        // d=GotoView&SWEView=OEG+ADSL+Account+Service+Request+View&SWERF=1&SWEHo=&SWEB
-        // U=1&SWEApplet0=OEG+ADSL+Revamp+Service+Account+Form+Applet&SWERowId0
-        // =1-GODU5I6S&SWEApplet1=OEG+ADSL+Service+Request&SWERowId1=1-GODU5I7K&SW
-        // EApplet2=Service+Request+Attachment+List+Applet&SWERowId2=1-GODU5I7Y");
     }
     @Test()
     public void LoginScenario() throws IOException, InterruptedException {

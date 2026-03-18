@@ -31,15 +31,17 @@ public class HomeScreen {
     @Step("click On Side Menu Then open add account")
     public addAccount  OpenDSLAccount() throws InterruptedException {
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
         wait.until(ExpectedConditions.alertIsPresent());
         try {
             Alert alert = driver.switchTo().alert();
             String message = alert.getText();
             alert.accept();
         } catch (Exception ignored) {}
-        driver. findElement(By.id("ui-id-58")).click();
-        driver.findElement(By.id("s_1_1_46_0_Ctrl")).click();
+       // wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("#ui-id-58")));
+
+        driver. findElement(By.cssSelector("#ui-id-58")).click();
+        driver.findElement(By.cssSelector("#s_1_1_46_0_Ctrl")).click();
         return new addAccount(driver);
     }
 
