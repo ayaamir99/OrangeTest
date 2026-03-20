@@ -51,7 +51,7 @@ public void fillField(By locator, String value) {
     wait.until(ExpectedConditions.refreshed(
             ExpectedConditions.elementToBeClickable(locator)
     )).sendKeys(value);
-//    field.sendKeys(value);
+
 }
     public void selectFromAutoComplete(By inputLocator, String value) {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -73,7 +73,7 @@ public void fillField(By locator, String value) {
         Faker faker = new Faker();
         //C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\testData.xlsx
         // C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\create_temp.xlsx
-        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\create_temp.xlsx");
+        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\testData.xlsx");
         Workbook workbook = new XSSFWorkbook(file);
         file.close();
         Sheet sheet = workbook.getSheetAt(0);
@@ -136,6 +136,7 @@ public void fillField(By locator, String value) {
                 //wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")));
                 driver.findElement(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")).click();
 
+
                 List<String> errors = new ArrayList<>();
                 try {
                     Alert alert = wait.until(ExpectedConditions.alertIsPresent());
@@ -149,7 +150,7 @@ public void fillField(By locator, String value) {
                 } catch (NoAlertPresentException e) {
                     System.out.println("No alert present");
                 }
-                // حفظ ملف الأخطاء
+                // save errors file
                 if (!errors.isEmpty()) {
                     //String errorMsg = errors.get(0);
                     for (String errorMsg : errors) {

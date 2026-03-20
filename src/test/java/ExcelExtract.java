@@ -39,9 +39,9 @@ public class ExcelExtract {
     }
 
     @Test(dependsOnMethods = {"LoginScenario"})
-    public void AddNewAccount () throws IOException, InterruptedException {
+   public void AddNewAccount () throws IOException, InterruptedException {
 
-        new HomeScreen(driver)
+       new HomeScreen(driver)
 
                  .OpenDSLAccount()
                 .ADDAccount();
