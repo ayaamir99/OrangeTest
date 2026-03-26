@@ -1,22 +1,22 @@
 package pages;
 
 import io.qameta.allure.Step;
-import org.junit.Test;
 import org.openqa.selenium.*;
 import org.openqa.selenium.Alert;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-public class HomeScreen {
+public class HomeScreen  {
     public  WebDriver driver;
 
     public HomeScreen(WebDriver driver) {
         //super(driver);
         this.driver = driver;
     }
+    public static int successCount = 0;
+    public static int errorCount = 0;
 
     public static WebElement element=null;
     @Step("click On Side Menu Then open add account")

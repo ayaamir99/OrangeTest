@@ -22,7 +22,7 @@ import java.util.List;
 
 public class ExcelExtract {
     public ChromeDriver driver;
-    public static WebElement element=null;
+    //public static WebElement element=null;
     @BeforeSuite()
     public void SetUp() {
         System.setProperty("webdriver.chrome.driver", "C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\chromedriver-win64 (5)\\chromedriver-win64\\chromedriver.exe");

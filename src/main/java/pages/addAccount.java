@@ -90,7 +90,7 @@ public void fillField(By locator, String value) {
         header.createCell(6).setCellValue("Error Message");
 
         int errorRowIndex = 1;
-        FileOutputStream out = new FileOutputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errors.xlsx");
+        FileOutputStream out = new FileOutputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errorlist.xlsx");
 
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
 
@@ -109,7 +109,11 @@ public void fillField(By locator, String value) {
                 String Address = formatter.formatCellValue(row.getCell(5));
 
                 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-                fillField(nameField, Name);
+                WebElement nameField = wait.until(
+                        ExpectedConditions.visibilityOfElementLocated(By.name("s_1_1_24_0"))
+                );
+                nameField.sendKeys(Name);
+                //fillField(nameField, Name);
                 fillField(nameField2, Name);
                 fillField(nameField3, Name);
                 fillField(LineOwnerField, Name);
@@ -131,25 +135,27 @@ public void fillField(By locator, String value) {
                 selectFromAutoComplete(By.xpath("//input[@placeholder='City']"), "Alex");
                 selectFromAutoComplete(By.xpath("//input[@placeholder='Access Type']"), "MSAN Access");
 
-                Thread.sleep(2000);
-
-                //wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")));
+                //Thread.sleep(1000);
+                // New record
                 driver.findElement(By.xpath("//button[@id='s_1_1_45_0_Ctrl']//span[contains(text(),'Submit')]")).click();
 
 
                 List<String> errors = new ArrayList<>();
-                try {
-                    Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-                    String alertText = alert.getText();
+                while (true) {
+                    try {
+                        Alert alert = wait.until(ExpectedConditions.alertIsPresent());
+                        String alertText = alert.getText();
+                        errors.add(alertText);
+                        alert.accept();
+                        errorCount++;
 
-                    errors.add(alertText);
-
-                    alert.accept();
-
-
-                } catch (NoAlertPresentException e) {
-                    System.out.println("No alert present");
+                    } catch (TimeoutException  e) {
+                        System.out.println("No alert present");
+                        successCount++;
+                        break;
+                    }
                 }
+
                 // save errors file
                 if (!errors.isEmpty()) {
                     //String errorMsg = errors.get(0);
@@ -166,7 +172,7 @@ public void fillField(By locator, String value) {
                         errorRow.createCell(5).setCellValue(Address);
                         errorRow.createCell(6).setCellValue(errorMsg);
                         errorWorkbook.write(out);
-                        out.flush();
+
                         // out.close();
                         FileWriter fw = new FileWriter("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errors.txt", true);
                         fw.write(errorMsg + "\n");
@@ -175,14 +181,13 @@ public void fillField(By locator, String value) {
 
                 }
 
-                // repeat Process
-//                driver.findElement(By.xpath("(//a[normalize-space()='New ADSL Account'])[1]")).click();
-//                Thread.sleep(1000);
-//                Actions actions = new Actions(driver);
-//                actions.sendKeys(Keys.PAGE_UP).perform();
-//                driver.findElement(By.xpath("//button[@id='s_1_1_46_0_Ctrl']")).click();
-//                Thread.sleep(2000);
-
+                //repeat Process
+                driver.findElement(By.xpath("(//a[normalize-space()='New ADSL Account'])[1]")).click();
+                Thread.sleep(1000);
+                Actions actions = new Actions(driver);
+                actions.sendKeys(Keys.PAGE_UP).perform();
+                driver.findElement(By.xpath("//button[@id='s_1_1_46_0_Ctrl']")).click();
+                Thread.sleep(2000);
             }
 
               catch (Exception e) {
@@ -192,7 +197,6 @@ public void fillField(By locator, String value) {
 
 
         }
-
         out.close();
         errorWorkbook.close();
         workbook.close();
