@@ -73,12 +73,13 @@ public void fillField(By locator, String value) {
         Faker faker = new Faker();
         //C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\testData.xlsx
         // C:\Users\NANABODEY\IdeaProjects\OrangeTest\src\main\resources\create_temp.xlsx
-        FileInputStream file = new FileInputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\testData.xlsx");
+        FileInputStream file = new FileInputStream(Create_path);
         Workbook workbook = new XSSFWorkbook(file);
         file.close();
         Sheet sheet = workbook.getSheetAt(0);
         Workbook errorWorkbook = new XSSFWorkbook();
         Sheet errorSheet = errorWorkbook.createSheet("Errors");
+        FileOutputStream out = new FileOutputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errorlist.xlsx");
 
         Row header = errorSheet.createRow(0);
         header.createCell(0).setCellValue("Code");
@@ -90,7 +91,6 @@ public void fillField(By locator, String value) {
         header.createCell(6).setCellValue("Error Message");
 
         int errorRowIndex = 1;
-        FileOutputStream out = new FileOutputStream("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errorlist.xlsx");
 
         for (int i = 1; i <= sheet.getLastRowNum(); i++) {
 
@@ -171,7 +171,7 @@ public void fillField(By locator, String value) {
                         errorRow.createCell(4).setCellValue(NationalId);
                         errorRow.createCell(5).setCellValue(Address);
                         errorRow.createCell(6).setCellValue(errorMsg);
-                        errorWorkbook.write(out);
+
 
                         // out.close();
                         FileWriter fw = new FileWriter("C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\errors.txt", true);
@@ -192,11 +192,12 @@ public void fillField(By locator, String value) {
 
               catch (Exception e) {
                 e.printStackTrace();
-                continue;
+                //continue;
             }
 
 
         }
+        errorWorkbook.write(out);
         out.close();
         errorWorkbook.close();
         workbook.close();

@@ -17,6 +17,11 @@ public class HomeScreen  {
     }
     public static int successCount = 0;
     public static int errorCount = 0;
+    String base = System.getProperty("user.dir");
+    String Create_path = base + "\\src\\main\\resources\\create_temp.xlsx";
+    String Login_path = base + "\\src\\main\\resources\\loginData.xlsx";
+
+
 
     public static WebElement element=null;
     @Step("click On Side Menu Then open add account")

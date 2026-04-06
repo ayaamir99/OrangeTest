@@ -17,10 +17,10 @@ public class login  extends HomeScreen{
     private final By PasswordField = By.name("SWEPassword");
    // String  username = "AGENTCAIRODATARESELLER";
     //String  password = "mN9vuMj#Ju8j";
-   String filePath = "C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\loginData.xlsx";
+   //String filePath = "C:\\Users\\NANABODEY\\IdeaProjects\\OrangeTest\\src\\main\\resources\\loginData.xlsx";
 
-    String username = getCellData(filePath, "Sheet1", 1, 0);
-    String  password = getCellData(filePath, "Sheet1", 1, 1);
+    String username = getCellData(Login_path, "Sheet1", 1, 0);
+    String  password = getCellData(Login_path, "Sheet1", 1, 1);
 
     /************************************************************************************************************************************/
     private final By LoginButton = By.id("s_swepi_22");

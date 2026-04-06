@@ -1,53 +1,42 @@
 package org.example;
 
+import org.testng.TestNG;
+import org.testng.xml.XmlClass;
+import org.testng.xml.XmlSuite;
+import org.testng.xml.XmlTest;
 import pages.AutomationRunner;
 
+import java.util.Collections;
 import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 
 public class Main {
     public static void main(String[] args) throws Exception {
+//        TestNG testng = new TestNG();
+//        testng.setTestSuites(Collections.singletonList("app/testng.xml"));
+//        testng.run();
+        System.out.println("Starting OrangeTest Automation...");
 
-        Scanner sc = new Scanner(System.in);
-//
-//        System.out.print("Enter number of tabs: ");
-//        int threads = sc.nextInt();
-//
-//        List<UserData> allData = readExcel("data.xlsx");
-//
-//        System.out.println("Total: " + allData.size());
-//
-//        WebDriver driver = login();
-//
-//        BufferedWriter errorWriter = new BufferedWriter(new FileWriter("errors.txt"));
-//
-//        AtomicInteger success = new AtomicInteger(0);
-//        AtomicInteger errors = new AtomicInteger(0);
-//
-//        ExecutorService executor = Executors.newFixedThreadPool(threads);
-//
-//        int chunkSize = (int) Math.ceil((double) allData.size() / threads);
-//
-//        for (int i = 0; i < threads; i++) {
-//            int start = i * chunkSize;
-//            int end = Math.min(start + chunkSize, allData.size());
-//
-//            if (start >= end) break;
-//
-//            List<UserData> subList = allData.subList(start, end);
-//
-//            executor.execute(new Worker(subList, driver, errorWriter, success, errors));
-//        }
-//
-//        executor.shutdown();
-//        executor.awaitTermination(1, TimeUnit.HOURS);
-//
-//        errorWriter.close();
-//
-//        System.out.println("=================================");
-//        System.out.println("✅ Success: " + success.get());
-//        System.out.println("❌ Errors: " + errors.get());
-//
-//        driver.quit();
+        // ── Step 1: Run Login Test ──────────────────
+        System.out.println("\n>>> Running Login Test...");
+        runTest("LoginSuite", "com.orangetest.LoginTest");
+        System.out.println("\n✅ All tests finished!");
+
+    }
+    private static void runTest(String suiteName, String className) {
+        try {
+            TestNG testng = new TestNG();
+            XmlSuite suite = new XmlSuite();
+            suite.setName(suiteName);
+
+            XmlTest test = new XmlTest(suite);
+            test.setName(suiteName + "_Test");
+            test.setClasses(Collections.singletonList(new XmlClass(className)));
+
+            testng.setXmlSuites(Collections.singletonList(suite));
+            testng.run();
+        } catch (Exception e) {
+            System.out.println("Error running " + className + ": " + e.getMessage());
+        }
     }
 }
